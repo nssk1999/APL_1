@@ -1,0 +1,348 @@
+:root {
+    --bg: #080f1e;
+    --panel: rgba(15, 25, 50, 0.8);
+    --border: rgba(255,255,255,0.08);
+    --text: #f0f4ff;
+    --muted: #7b90b8;
+    --rcb: #e01f24;
+    --srh: #f26522;
+    --blue: #3b82f6;
+    --green: #10b981;
+    --gold: #f59e0b;
+    --font: 'Inter', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    background-image: 
+        radial-gradient(ellipse at 0% 0%, rgba(59,130,246,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 100% 100%, rgba(224,31,36,0.06) 0%, transparent 50%);
+}
+
+.app-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.glass-panel {
+    background: var(--panel);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+h1 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--rcb), var(--srh));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.badge {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.badge-online { background: rgba(16,185,129,0.15); color: var(--green); border: 1px solid var(--green); }
+.badge-offline { background: rgba(245,158,11,0.15); color: var(--gold); border: 1px solid var(--gold); }
+
+.user-badge {
+    background: rgba(59,130,246,0.15);
+    border: 1px solid var(--blue);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--blue);
+}
+
+/* Dashboard Grid */
+.dashboard {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 0.8fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 1024px) { .dashboard { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .dashboard { grid-template-columns: 1fr; } }
+
+/* Match Center */
+.match-center { display: flex; flex-direction: column; gap: 1rem; }
+
+.match-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(0,0,0,0.3);
+    border-radius: 12px;
+    padding: 1rem;
+}
+
+.team-name {
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+.team-name.rcb { color: var(--rcb); }
+.team-name.srh { color: var(--srh); }
+
+.score-block { text-align: center; }
+.score { font-size: 2.5rem; font-weight: 800; line-height: 1; }
+.overs { font-size: 0.9rem; color: var(--muted); margin-top: 0.25rem; }
+
+.players-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    background: rgba(255,255,255,0.03);
+    border-radius: 10px;
+    padding: 0.75rem;
+}
+
+.player-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.player-label { color: var(--muted); }
+.player-name { font-weight: 600; }
+.highlight { color: var(--blue); }
+
+.status-badge {
+    align-self: flex-start;
+    padding: 0.2rem 0.75rem;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    background: rgba(16,185,129,0.15);
+    color: var(--green);
+    font-weight: 600;
+}
+
+/* Cricket Field SVG */
+#pitch-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+#cricket-field {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    overflow: visible;
+    filter: drop-shadow(0 0 20px rgba(16,185,129,0.2));
+}
+
+#field-legend {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.legend-item { display: flex; align-items: center; gap: 0.4rem; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot.captain { background: var(--srh); box-shadow: 0 0 6px var(--srh); }
+.dot.your-pick { background: var(--blue); box-shadow: 0 0 6px var(--blue); }
+
+.pitch-info-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+    min-height: 1.4em;
+    margin-top: 0.25rem;
+    transition: all 0.3s;
+}
+
+/* D3 Tooltip */
+#d3-tooltip {
+    position: fixed;
+    background: rgba(15,25,50,0.95);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+    pointer-events: none;
+    z-index: 1000;
+    color: var(--text);
+    display: none;
+}
+
+/* Decision Panel */
+h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.subtext { font-size: 0.85rem; color: var(--muted); margin-bottom: 1rem; }
+
+.form-group { margin-bottom: 1.25rem; }
+
+label {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+select {
+    width: 100%;
+    padding: 0.7rem;
+    border-radius: 8px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+select:focus { border-color: var(--blue); }
+
+/* Chips */
+.chip-group { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.chip {
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+.chip.active, .chip:hover {
+    background: rgba(59,130,246,0.2);
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 0.9rem;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    margin-top: 0.5rem;
+}
+.primary-btn:hover { transform: translateY(-2px); }
+.primary-btn.glow { box-shadow: 0 0 20px rgba(59,130,246,0.4); }
+.primary-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.feedback-msg {
+    margin-top: 1rem;
+    min-height: 2em;
+    font-size: 0.9rem;
+    text-align: center;
+    line-height: 1.5;
+}
+.feedback-success { color: var(--green); }
+.feedback-error { color: #f87171; }
+
+/* Stream indicator */
+.stream-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+.pulse-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+/* Leaderboard */
+.leaderboard-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    min-height: 100px;
+}
+
+.leaderboard-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.6rem 0.75rem;
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+.leaderboard-list li:hover { background: rgba(59,130,246,0.1); }
+.leaderboard-list .rank { color: var(--gold); font-weight: 700; margin-right: 0.5rem; }
+.leaderboard-list .pts { color: var(--blue); font-weight: 700; }
+
+.your-score {
+    text-align: center;
+    background: rgba(0,0,0,0.3);
+    padding: 0.75rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.firestore-badge {
+    text-align: center;
+    padding: 0.5rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    background: rgba(245,158,11,0.1);
+    color: var(--gold);
+    border: 1px solid rgba(245,158,11,0.2);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .match-header .team-name { font-size: 1rem; }
+    .score { font-size: 1.8rem; }
+}

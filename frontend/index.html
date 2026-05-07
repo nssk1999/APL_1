@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL Coaching Simulator</title>
+    <meta name="description" content="Real-time IPL coaching simulator. Make tactical decisions and compete against the actual captain's calls.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header class="glass-panel">
+            <div class="header-left">
+                <h1>🏏 IPL Coaching Simulator</h1>
+                <div id="firebaseStatus" class="badge badge-offline">⚡ Offline Mode</div>
+            </div>
+            <div class="user-badge" id="userBadge">Fan123</div>
+        </header>
+
+        <main class="dashboard">
+            <!-- Match Center -->
+            <div class="match-center glass-panel">
+                <div class="match-header">
+                    <span class="team-name rcb">RCB</span>
+                    <div class="score-block">
+                        <div class="score" id="runsWickets">230/4</div>
+                        <div class="overs" id="currentOver">Over 18.0</div>
+                    </div>
+                    <span class="team-name srh">SRH</span>
+                </div>
+
+                <div class="players-info">
+                    <div class="player-item">
+                        <span class="player-label">🏏 Striker</span>
+                        <span class="player-name" id="strikerName">—</span>
+                    </div>
+                    <div class="player-item">
+                        <span class="player-label">🏏 Non-Striker</span>
+                        <span class="player-name" id="nonStrikerName">—</span>
+                    </div>
+                    <div class="player-item">
+                        <span class="player-label">🎯 Bowling</span>
+                        <span class="player-name highlight" id="bowlerName">—</span>
+                    </div>
+                </div>
+
+                <div id="matchStatus" class="status-badge">Connecting...</div>
+
+                <!-- D3.js Cricket Field -->
+                <div id="pitch-container">
+                    <svg id="cricket-field"></svg>
+                    <div id="field-legend">
+                        <span class="legend-item"><span class="dot captain"></span> Captain's Choice</span>
+                        <span class="legend-item"><span class="dot your-pick"></span> Your Pick</span>
+                    </div>
+                </div>
+                <div id="pitch-label" class="pitch-info-label"></div>
+            </div>
+
+            <!-- Decision Panel -->
+            <div class="decision-panel glass-panel">
+                <h2>⚡ Tactical Decision</h2>
+                <p class="subtext">Predict the captain's next move before the over begins!</p>
+
+                <div class="form-group">
+                    <label for="overSelect">Decision for Over:</label>
+                    <select id="overSelect">
+                        <option value="18">19th Over</option>
+                        <option value="19">20th Over</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bowlerSelect">Select Next Bowler:</label>
+                    <select id="bowlerSelect">
+                        <option value="Siraj">Mohammed Siraj (Fast)</option>
+                        <option value="Yash Dayal">Yash Dayal (Fast)</option>
+                        <option value="Karn Sharma">Karn Sharma (Spin)</option>
+                        <option value="Maxwell">Glenn Maxwell (Spin)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Field Strategy:</label>
+                    <div class="chip-group" id="fieldStrategy">
+                        <button class="chip active" data-value="aggressive">Aggressive</button>
+                        <button class="chip" data-value="defensive">Defensive</button>
+                        <button class="chip" data-value="balanced">Balanced</button>
+                    </div>
+                </div>
+
+                <button id="submitDecisionBtn" class="primary-btn glow">Submit Decision</button>
+                <div id="decisionFeedback" class="feedback-msg"></div>
+
+                <div class="stream-indicator">
+                    <span class="pulse-dot"></span>
+                    <span id="streamStatus">Polling for updates...</span>
+                </div>
+            </div>
+
+            <!-- Leaderboard -->
+            <div class="leaderboard-panel glass-panel">
+                <h2>🏆 Top Coaches</h2>
+                <ul id="leaderboardList" class="leaderboard-list"></ul>
+                <div class="your-score">
+                    Your Points: <span id="myScore" class="highlight">0</span>
+                </div>
+
+                <!-- Firebase indicator -->
+                <div id="firestoreInfo" class="firestore-badge">
+                    Awaiting Firebase service key…
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
